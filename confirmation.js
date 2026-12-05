@@ -5,9 +5,44 @@
   const type = params.get("type");
   const title = document.getElementById("page-title");
   const status = document.getElementById("status");
+  const page = document.getElementById("page");
+  const expiredMessage = document.getElementById("expired-message");
+  const storageKey = "criolinx-confirmation-page-expired";
+  let expired = false;
+
+  function showExpired() {
+    expired = true;
+    page.classList.add("expired");
+    expiredMessage.hidden = false;
+  }
+
+  function leavePage() {
+    showExpired();
+    try {
+      sessionStorage.setItem(storageKey, "1");
+    } catch (error) {
+      console.warn("Unable to remember the expired page state.", error);
+    }
+  }
+
+  try {
+    if ((token && type === "signup") || error || params.has("error")) {
+      sessionStorage.removeItem(storageKey);
+    } else if (sessionStorage.getItem(storageKey) === "1") {
+      showExpired();
+    }
+  } catch (error) {
+    console.warn("Unable to read the expired page state.", error);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") leavePage();
+  });
+  window.addEventListener("pagehide", leavePage);
 
   // Never leave authentication tokens in the address bar or forward them to the app.
   if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+  if (expired) return;
 
   if (error === "otp_expired") {
     title.textContent = "Confirmation Expired";
@@ -34,9 +69,11 @@
     if (!response.ok) throw new Error("Unable to verify confirmation");
     const user = await response.json();
     if (!user.email_confirmed_at) throw new Error("Email is not confirmed");
-    title.textContent = "Email Address Authorized";
-    status.textContent = "Your email is confirmed. Return to CrioLinx and log in with your email and password.";
+    if (expired) return;
+    title.textContent = "Email Confirmed!";
+    status.textContent = "You can now return to CrioLinx and sign in.";
   } catch {
+    if (expired) return;
     title.textContent = "Unable to check confirmation";
     status.textContent = "Please return to CrioLinx and try logging in. If you can't log in, check your connection and confirmation email.";
   }
