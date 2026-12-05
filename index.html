@@ -65,11 +65,17 @@
       text-decoration: none;
     }
     .open-app:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-    .divider { height: 1px; margin: 24px 0; background: #2f3342; }
-    .help { color: #b6bac3; font-size: 13px; }
     .footer { margin-top: 28px; color: #b6bac3; font-size: 13px; }
     .expired .brand, .expired .card, .expired .footer { display: none; }
-    .expired-message { margin-top: 0; color: #d35f5f; font-size: 20px; font-weight: 600; }
+    .expired-message { margin-top: 12px; color: #bd4b4b; font-size: 20px; font-weight: 600; }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .expired-message {
+        background: linear-gradient(90deg, #d25a5a, #9f303c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
   </style>
 </head>
 <body>
@@ -81,8 +87,6 @@
       <h1 id="page-title">Return to CrioLinx</h1>
       <p id="status">If you've just confirmed your email, return to the app and log in with your email and password.</p>
       <a class="open-app" href="criolinx://open">Open CrioLinx</a>
-      <div class="divider" aria-hidden="true"></div>
-      <p class="help">On Android, use the button above or open CrioLinx manually. On a computer, return to the app manually.</p>
     </section>
     <p class="footer">Track subscriptions. Control spending.</p>
   </main>
