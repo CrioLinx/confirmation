@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#00001a">
+  <title>Return to CrioLinx</title>
+  <style>
+    @font-face {
+      font-family: "Open Sans";
+      src: url("assets/OpenSans-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Open Sans";
+      src: url("assets/OpenSans-Semibold.ttf") format("truetype");
+      font-weight: 600;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 32px 20px;
+      display: grid;
+      place-items: center;
+      background: #00001a;
+      color: #f5f6f7;
+      font-family: "Open Sans", sans-serif;
+      text-align: center;
+    }
+    main { width: min(100%, 440px); }
+    .logo {
+      display: block;
+      width: min(180px, 45vw);
+      height: auto;
+      margin: 0 auto 20px;
+    }
+    .brand {
+      margin: 0 0 28px;
+      color: #22c55e;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .card {
+      padding: 32px 24px;
+      border: 1px solid #2f3342;
+      border-radius: 16px;
+      background: #0f0f19;
+    }
+    h1 { margin: 0 0 14px; font-size: 23px; font-weight: 600; }
+    p { margin: 0; color: #d3d5db; font-size: 15px; line-height: 1.65; }
+    .open-app {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 13px 24px;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #000;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .open-app:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .divider { height: 1px; margin: 24px 0; background: #2f3342; }
+    .help { color: #b6bac3; font-size: 13px; }
+    .footer { margin-top: 28px; color: #b6bac3; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="assets/criolinx_logo.png" alt="CrioLinx logo" width="180" height="180">
+    <p class="brand">CrioLinx</p>
+    <section class="card" aria-labelledby="page-title" aria-live="polite">
+      <h1 id="page-title">Return to CrioLinx</h1>
+      <p id="status">If you've just confirmed your email, return to the app and log in with your email and password.</p>
+      <a class="open-app" href="criolinx://open">Open CrioLinx</a>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="help">On Android, use the button above or open CrioLinx manually. On a computer, return to the app manually.</p>
+    </section>
+    <p class="footer">Track subscriptions. Control spending.</p>
+  </main>
+  <script src="confirmation.js"></script>
+</body>
+</html>
