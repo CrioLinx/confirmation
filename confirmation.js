@@ -1,5 +1,10 @@
 (async () => {
   const params = new URLSearchParams(window.location.hash.slice(1));
+  // Supabase sends recovery links to the Site URL, so forward them to the reset page.
+  if (params.get("type") === "recovery") {
+    window.location.replace("password-reset.html" + window.location.hash);
+    return;
+  }
   const error = params.get("error_code");
   const token = params.get("access_token");
   const type = params.get("type");
@@ -70,8 +75,8 @@
     const user = await response.json();
     if (!user.email_confirmed_at) throw new Error("Email is not confirmed");
     if (expired) return;
-    title.textContent = "Email Confirmed!";
-    status.textContent = "You can now return to CrioLinx and sign in.";
+    title.textContent = "Email Verified!";
+    status.textContent = "Press the button below to return to CrioLinx!";
   } catch {
     if (expired) return;
     title.textContent = "Unable to check confirmation";
